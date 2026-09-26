@@ -31,7 +31,7 @@ const projects = [
   { title: "The Garden Residence", type: "Villa landscape", image: residence, shape: "wide", alt: "Contemporary home with a landscaped pool garden" },
   { title: "Above the City", type: "Terrace garden", image: terrace, shape: "wide", alt: "Urban terrace with specimen trees and natural stone" },
   { title: "The Open Estate", type: "Private landscape", image: estate, shape: "wide", alt: "Expansive estate lawn framed by mature trees" },
-];
+] as const;
 const process = [
   ["Consultation", "We listen first: to your space, your needs and the life you want to live outdoors."],
   ["Site analysis", "We study light, soil, drainage, architecture and the character of the site."],
@@ -99,7 +99,7 @@ function EnquiryForm() {
     event.preventDefault(); setError("");
     const data = new FormData(event.currentTarget);
     const values = Object.fromEntries(data.entries());
-    const message = `Evergreen Landscapers consultation enquiry\n\nName: ${values.name}\nPhone: ${values.phone}\nEmail: ${values.email}\nProject type: ${values.projectType}\nLocation: ${values.location}\n\n${values.message}`;
+    const message = `Evergreen Landscapers consultation enquiry\n\nName: ${values['name']}\nPhone: ${values['phone']}\nEmail: ${values['email']}\nProject type: ${values['projectType']}\nLocation: ${values['location']}\n\n${values['message']}`;
     setPrepared(message); setCopied(false);
     try { await navigator.clipboard.writeText(message); setCopied(true); } catch { setError("Copy the enquiry below to share it when contact details are available."); }
   }
