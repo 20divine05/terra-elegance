@@ -10,6 +10,7 @@ import estate from "@/assets/project-estate.jpg";
 import planting from "@/assets/planting-garden.jpg";
 import cta from "@/assets/cta-garden.jpg";
 import before from "@/assets/site-before.jpg";
+import brandLogo from "@/assets/evergreen-full.png.asset.json";
 
 const nav = ["Home", "About", "Services", "Projects", "Process", "Plants", "Contact"];
 const services = [
@@ -54,9 +55,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Mark({ light = false }: { light?: boolean }) {
-  return <a href="#home" aria-label="Evergreen Landscapers, back to top" className={`flex items-center gap-3 ${light ? "text-primary-foreground" : "text-primary"}`}>
-    <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center border border-current rounded-full font-display text-[31px] leading-none">E</span>
-    <span className="flex flex-col text-[15px] font-semibold leading-[1.05] tracking-[.16em]">EVERGREEN <small className="mt-1 text-[8px] font-medium tracking-[.34em]">LANDSCAPERS</small></span>
+  return <a href="#home" aria-label="Evergreen Landscapers, back to top" className={`brand-logo ${light ? "brand-logo-light" : ""}`}>
+    <img src={brandLogo.url} alt="Evergreen Landscapers — Crafted by nature. Perfected by us." width={1195} height={935} />
   </a>;
 }
 function Header() {
@@ -90,7 +90,28 @@ function Header() {
   </header>;
 }
 function Label({ children, className = "" }: { children: React.ReactNode; className?: string }) { return <span className={`eyebrow ${className}`}>{children}</span>; }
-function SectionHeading({ label, title, detail }: { label: string; title: React.ReactNode; detail?: string }) { return <div className="mb-10 md:mb-16"><Label className="text-primary">{label}</Label><div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"><h2 className="section-title max-w-[900px]">{title}</h2>{detail && <p className="body-copy max-w-[330px] shrink-0">{detail}</p>}</div></div>; }
+function SectionHeading({ label, title, detail }: { label: string; title: React.ReactNode; detail?: string }) { return <div data-reveal className="mb-10 md:mb-16"><Label className="text-primary">{label}</Label><div className="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end"><h2 className="section-title max-w-[900px]">{title}</h2>{detail && <p className="body-copy max-w-[330px] shrink-0">{detail}</p>}</div></div>; }
+function Opening() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setVisible(false); return; }
+    const timer = window.setTimeout(() => setVisible(false), 2250);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return visible ? <div className="opening-screen" aria-hidden="true"><div className="opening-logo"><img src={brandLogo.url} alt="" width={1195} height={935} /></div><div className="opening-rule" /></div> : null;
+}
+function ScrollMotion() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("in-view"); observer.unobserve(entry.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+    elements.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  return null;
+}
 function EnquiryForm() {
   const [prepared, setPrepared] = useState("");
   const [copied, setCopied] = useState(false);
@@ -130,7 +151,7 @@ function Comparison() {
 }
 function Index() {
   const [showAll, setShowAll] = useState(false);
-  return <><Header/><main>
+  return <><Opening/><ScrollMotion/><Header/><main>
     <section id="home" className="hero flex items-center">
       <div className="hero-media"><img src={hero} alt="Architectural garden with mature trees, natural stone and a modern villa" width={1600} height={1104} fetchPriority="high" className="image-cover" /></div>
       <div className="container-studio relative pt-24"><Label className="reveal text-primary-foreground">Evergreen Landscapers</Label><h1 className="display hero-title reveal mt-6" style={{ animationDelay: ".1s" }}>Outdoor spaces,<br/><em className="font-normal">beautifully lived.</em></h1><p className="reveal mt-7 max-w-[520px] text-[15px] leading-[1.8] text-primary-foreground/90 md:text-lg" style={{ animationDelay: ".2s" }}>Thoughtfully designed landscapes that bring together nature, architecture and everyday living.</p><div className="reveal mt-9 flex flex-wrap gap-3" style={{ animationDelay: ".3s" }}><Button asChild className="studio-button bg-background text-primary hover:bg-secondary"><a href="#projects">Explore our work <ArrowUpRight size={16}/></a></Button><Button asChild variant="outline" className="studio-button border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="#contact">Start a conversation <ArrowRight size={16}/></a></Button></div></div>
