@@ -96,6 +96,7 @@ function Opening() {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setVisible(false); return; }
+    if (window.location.hash && window.location.hash !== "#home") { setVisible(false); return; }
     const timer = window.setTimeout(() => setVisible(false), 2250);
     return () => window.clearTimeout(timer);
   }, []);
