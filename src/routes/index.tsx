@@ -11,6 +11,7 @@ import planting from "@/assets/planting-garden.jpg";
 import cta from "@/assets/cta-garden.jpg";
 import before from "@/assets/site-before.jpg";
 import brandLogo from "@/assets/evergreen-full.png.asset.json";
+import headerLogo from "@/assets/evergreen-header.png.asset.json";
 
 const nav = ["Home", "About", "Services", "Projects", "Process", "Plants", "Contact"];
 const services = [
@@ -56,7 +57,7 @@ export const Route = createFileRoute("/")({
 
 function Mark({ light = false }: { light?: boolean }) {
   return <a href="#home" aria-label="Evergreen Landscapers, back to top" className={`brand-logo ${light ? "brand-logo-light" : ""}`}>
-    <img src={brandLogo.url} alt="Evergreen Landscapers — Crafted by nature. Perfected by us." width={1195} height={935} />
+    <img src={headerLogo.url} alt="Evergreen Landscapers" width={1085} height={370} />
   </a>;
 }
 function Header() {
@@ -104,11 +105,12 @@ function ScrollMotion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    document.documentElement.classList.add("motion-ready");
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("in-view"); observer.unobserve(entry.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
     elements.forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); document.documentElement.classList.remove("motion-ready"); };
   }, []);
   return null;
 }
