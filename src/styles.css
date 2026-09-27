@@ -43,6 +43,17 @@
   .image-cover { width: 100%; height: 100%; object-fit: cover; }
   .nav-shell { position: fixed; z-index: 50; width: 100%; inset: 0 0 auto; color: var(--primary-foreground); transition: background .35s ease, color .35s ease, box-shadow .35s ease; }
   .nav-shell.scrolled, .nav-shell.open { background: var(--background); color: var(--foreground); box-shadow: 0 1px 15px color-mix(in oklab, var(--foreground) 8%, transparent); }
+  .brand-logo { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 164px; height: 65px; padding: 5px 9px; background: var(--background); transition: opacity .3s ease, transform .3s ease; }
+  .brand-logo:hover { opacity: .82; transform: translateY(-2px); }
+  .brand-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  footer .brand-logo { width: 195px; height: 75px; }
+  .opening-screen { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 24px; background: var(--background); pointer-events: none; animation: opening-exit .65s 1.58s ease-in-out forwards; }
+  .opening-logo { width: min(420px, 75vw); opacity: 0; transform: translateY(22px) scale(.96); animation: opening-enter .85s .16s cubic-bezier(.22,.7,.2,1) forwards; }
+  .opening-logo img { width: 100%; height: auto; }
+  .opening-rule { width: min(180px, 45vw); height: 1px; background: var(--border); overflow: hidden; }
+  .opening-rule::after { content: ""; display: block; width: 100%; height: 100%; background: var(--primary); transform: translateX(-100%); animation: opening-progress 1.35s .2s ease-in-out forwards; }
+  .motion-ready [data-reveal] { opacity: 0; transform: translateY(25px); transition: opacity .8s cubic-bezier(.22,.7,.2,1), transform .8s cubic-bezier(.22,.7,.2,1); }
+  .motion-ready [data-reveal].in-view { opacity: 1; transform: translateY(0); }
   .nav-link { position: relative; padding-block: 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .13em; transition: opacity .25s; }
   .nav-link::after { position: absolute; content: ""; left: 0; bottom: 4px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
@@ -67,6 +78,7 @@
   .service-row:hover { background: var(--secondary); padding-inline: 16px; }
   .service-row svg { transition: transform .25s; }
   .service-row:hover svg { transform: translate(4px,-4px); }
+  .service-row:focus-visible { background: var(--secondary); }
   .field { width: 100%; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 15px 0; outline: none; background: transparent; color: var(--foreground); font-size: 14px; transition: border-color .2s; }
   .field:focus { border-color: var(--primary); }
   .field::placeholder { color: var(--muted-foreground); opacity: .8; }
@@ -74,8 +86,12 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-zoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes opening-enter { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes opening-progress { to { transform: translateX(0); } }
+@keyframes opening-exit { to { opacity: 0; visibility: hidden; } }
 @media (max-width: 768px) {
   .container-studio { width: min(100% - 40px, 1440px); }
+  .brand-logo { width: 144px; height: 58px; }
   .hero { height: 82svh; min-height: 650px; max-height: 820px; }
   .hero-title { font-size: clamp(60px, 13vw, 90px); }
   .section-title { font-size: clamp(52px, 12vw, 76px); }
@@ -83,4 +99,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .opening-screen { display: none; }
+  .motion-ready [data-reveal] { opacity: 1; transform: none; }
 }
