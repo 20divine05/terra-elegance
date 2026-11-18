@@ -137,61 +137,6 @@ function BotanicalCard({
       <p className="mt-2.5 text-xs md:text-sm text-[#66736A] leading-relaxed max-w-[760px] sm:pl-14">
         {category.tagline}
       </p>
-
-      {/* Expanded reveal when active (desktop & mobile, strictly single card active at any time) */}
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isActive
-            ? "max-h-[540px] opacity-100 mt-5 pt-4 border-t border-[#DCE8D8]"
-            : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-center">
-          <div className="md:col-span-7 relative h-48 sm:h-56 md:h-64 w-full rounded-xl overflow-hidden shadow-md">
-            <img
-              src={category.image}
-              alt={category.name}
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#18251D]/65 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-3 left-4 text-[#FCFCF8]">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#DCE8D8]">
-                Microclimate: {category.climate}
-              </span>
-            </div>
-          </div>
-
-          <div className="md:col-span-5 flex flex-col justify-between space-y-4">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#5F8F63] block mb-2">
-                Featured Specimen Varieties:
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {category.botanicalExamples.map((ex) => (
-                  <span
-                    key={ex}
-                    className="bg-[#EEF5EB] text-[#174A32] text-xs px-2.5 py-1 rounded-sm font-medium border border-[#DCE8D8]"
-                  >
-                    {ex}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <a
-                href="#contact"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-[#FCFCF8] bg-[#174A32] hover:bg-[#1f5c3e] px-4 py-2.5 rounded-sm transition-all duration-300 shadow-sm"
-              >
-                <span>Enquire about these plants</span>
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
